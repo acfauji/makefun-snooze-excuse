@@ -9,13 +9,14 @@ short on purpose.
 import os
 
 EXCUSE = (
-    "Five more minutes: dream-me is eight years old at the top of a slide "
-    "and he's just worked up the nerve."
+    "Five more minutes: in the dream I already got up, showered, and left, "
+    "and I refuse to do it twice."
 )
 
 
 def main() -> None:
-    assert 1 <= len(EXCUSE) <= 200, "the excuse must fit the gate"
+    assert EXCUSE.strip(), "the excuse must not be blank"
+    assert len(EXCUSE) <= 200, "the excuse must fit the 200-character gate"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as entry:
         entry.write(EXCUSE)
