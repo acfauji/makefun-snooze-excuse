@@ -9,8 +9,8 @@ short on purpose.
 import os
 
 EXCUSE = (
-    "Five more minutes: in the dream I'm the one who set YOUR alarm, "
-    "and I've decided to be merciful."
+    "Five more minutes: dream-me is eight years old at the top of a slide "
+    "and he's just worked up the nerve."
 )
 
 
