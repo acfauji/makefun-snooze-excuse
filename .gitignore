@@ -1,10 +1,8 @@
-# Python bytecode and caches
+# artifacts produced by a run
+output/
+.venv/
+
+# compiled python left behind
 __pycache__/
 *.py[cod]
 .pytest_cache/
-
-# Program output written at run time
-/output/
-
-# Local virtualenvs
-.venv/

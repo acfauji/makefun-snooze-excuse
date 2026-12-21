@@ -1,25 +1,19 @@
-"""Snooze-excuse entry for make.fun.
+"""make.fun entry: drop the snooze excuse into /output/entry.txt for the gate."""
 
-Writes the excuse -- one line, the only text the gate and the judge read --
-to /output/entry.txt, and keeps it inside the gate's 200-character cap.
-"""
+import os
 
-from pathlib import Path
-
-EXCUSE = "Five more minutes: my left arm is asleep under me, and I can't leave a man behind."
-
-MAX_CHARS = 200
-OUT = Path("/output/entry.txt")
+QUIP = "Five more minutes: my left arm is asleep under me, and I can't leave a man behind."
+BUDGET = 200
 
 
-def main() -> None:
-    # Collapse any stray whitespace so the file is exactly one line.
-    line = " ".join(EXCUSE.split())
-    if not line or len(line) > MAX_CHARS:
-        raise SystemExit(f"the excuse must be 1-{MAX_CHARS} characters, got {len(line)}")
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(line, encoding="utf-8")
+def deliver() -> None:
+    body = QUIP.strip()
+    if len(body) < 1 or len(body) > BUDGET:
+        raise ValueError(f"excuse must fit in {BUDGET} characters, got {len(body)}")
+    folder = os.path.join(os.sep, "output")
+    os.makedirs(folder, exist_ok=True)
+    with open(os.path.join(folder, "entry.txt"), "w", encoding="utf-8") as handle:
+        handle.write(body)
 
 
-if __name__ == "__main__":
-    main()
+deliver()
