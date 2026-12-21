@@ -12,8 +12,14 @@ def deliver() -> None:
         raise ValueError(f"excuse must fit in {BUDGET} characters, got {len(body)}")
     folder = os.path.join(os.sep, "output")
     os.makedirs(folder, exist_ok=True)
-    with open(os.path.join(folder, "entry.txt"), "w", encoding="utf-8") as handle:
+    target = os.path.join(folder, "entry.txt")
+    staged = target + ".partial"
+    with open(staged, "w", encoding="utf-8") as handle:
         handle.write(body)
+    os.replace(staged, target)
+    with open(target, encoding="utf-8") as check:
+        if check.read() != body:
+            raise IOError("entry.txt did not keep what was written")
 
 
 deliver()
